@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOPREKHA | Glow the Insecurities</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+:root {
+    --wine: #512438;
+    --rose: #9c526b;
+    --gold: #d4ad79;
+    --cream: #fffaf5;
+    --pink: #f5e7e5;
+}
+body {
+    font-family: Georgia, serif;
+    background: var(--cream);
+    color: #492c35;
+}
+header {
+    background: var(--wine);
+    color: white;
+    padding: 13px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-icon {
+    color: var(--gold);
+    font-size: 37px;
+}
+.logo-name {
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: #f4d6bd;
+}
+.logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-top: 4px;
+    font-style: italic;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    background:
+    linear-gradient(90deg,
+    rgba(42,12,27,.88),
+    rgba(42,12,27,.22)),
+    url("https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1600")
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 80px);
+    color: #f4d6bd;
+    letter-spacing: 7px;
+}
+
+.hero h2 {
+    color: var(--gold);
+    font-size: 27px;
+    font-style: italic;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.hero p {
+    line-height: 1.9;
+    font-size: 17px;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--rose);
+    color: white;
+    padding: 13px 27px;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background: var(--wine);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 75px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    color: #702e48;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #99756f;
+    margin-bottom: 38px;
+    line-height: 1.7;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--pink);
+    text-align: center;
+}
+
+.about p {
+    max-width: 850px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 2;
+}
+
+/* CATEGORY CARDS */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 23px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000012;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.card-content {
+    text-align: center;
+    padding: 22px;
+}
+
+.card h3 {
+    color: var(--rose);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    line-height: 1.7;
+    color: #795d5d;
+    margin-bottom: 17px;
+}
+
+/* GALLERIES */
+
+.gallery-section {
+    background: var(--cream);
+}
+
+.gallery-section:nth-of-type(even) {
+    background: var(--pink);
+}
+
+.design-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(205px,1fr));
+    gap: 23px;
+}
+
+.design-item {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #00000012;
+    transition: .3s;
+}
+
+.design-item:hover {
+    transform: translateY(-5px);
+}
+
+.design-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.design-info {
+    padding: 17px;
+    text-align: center;
+}
+
+.design-info h3 {
+    color: var(--rose);
+    margin-bottom: 9px;
+    font-size: 20px;
+}
+
+.design-info p {
+    color: #99756f;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* IMAGE POPUP */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,.92);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox span {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+/* BOOKING */
+
+.booking {
+    background: var(--pink);
+}
+
+.booking form {
+    max-width: 600px;
+    margin: auto;
+    display: grid;
+    gap: 16px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d9b8ae;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--wine);
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+    line-height: 2;
+}
+
+footer h2 {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 29px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 490px;
+        padding: 45px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: 4px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">
+        <span class="logo-icon">❀</span>
+        <div>
+            <div class="logo-name">ROOPREKHA</div>
+            <small>Glow the insecurities</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#saree">Sarees</a>
+        <a href="#mehendi">Mehendi</a>
+        <a href="#ornaments">Ornaments</a>
+        <a href="#blouse">Blouses</a>
+        <a href="#booking">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>ROOPREKHA</h1>
+        <h2>Glow the insecurities ✨</h2>
+
+        <p>
+            Discover the timeless beauty of Indian traditions.
+            Explore elegant saree draping, beautiful mehendi art,
+            stunning ornaments and exclusive blouse designs.
+
+            Celebrate your beauty. Express your style.
+            Make every moment special.
+        </p>
+
+        <a href="#services" class="btn">
+            Explore Collections
+        </a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <h2 class="section-title">Welcome to ROOPREKHA</h2>
+    <p class="subtitle">Where Tradition Meets Elegance</p>
+
+    <p>
+        ROOPREKHA is a celebration of Indian culture,
+        beauty and creativity.
+
+        We bring together the elegance of sarees,
+        the art of mehendi, the charm of traditional
+        ornaments and the creativity of designer blouses.
+
+        Our vision is to inspire every woman to embrace
+        her uniqueness and express her beauty confidently.
+
+        Because every woman deserves to feel special.
+    </p>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+    <h2 class="section-title">Our Collections</h2>
+    <p class="subtitle">Discover your favourite style</p>
+
+    <div class="categories">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700" alt="Saree draping">
+            <div class="card-content">
+                <h3>Saree Draping</h3>
+                <p>Traditional, modern and bridal styles.</p>
+                <a href="#saree" class="btn">Explore</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=700" alt="Mehendi">
+            <div class="card-content">
+                <h3>Mehendi Art</h3>
+                <p>Arabic, bridal and floral designs.</p>
+                <a href="#mehendi" class="btn">Explore</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700" alt="Jewellery">
+            <div class="card-content">
+                <h3>Ornaments</h3>
+                <p>Necklaces, jhumkas and traditional jewellery.</p>
+                <a href="#ornaments" class="btn">Explore</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700" alt="Indian fashion">
+            <div class="card-content">
+                <h3>Blouse Designs</h3>
+                <p>Designer necks, sleeves and maggam work.</p>
+                <a href="#blouse" class="btn">Explore</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SAREE DRAPING -->
+
+<section class="gallery-section" id="saree">
+    <h2 class="section-title">Saree Draping Styles</h2>
+    <p class="subtitle">Six yards of elegance, endless ways to shine ✨</p>
+
+    <div class="design-grid">
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700" alt="Nivi saree style" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Nivi Draping</h3>
+                <p>The timeless Indian saree style.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=700" alt="Traditional draping" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Bengali Style</h3>
+                <p>Classic and graceful traditional draping.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=700" alt="Gujarati style" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Gujarati Style</h3>
+                <p>Elegant front-pallu draping.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1610189012906-4c3b3f7b8c31?w=700" alt="Bridal saree" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Bridal Draping</h3>
+                <p>Special styles for your big day.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1597983073493-88cd35cf93e1?w=700" alt="Indian saree" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Maharashtrian Style</h3>
+                <p>A traditional cultural look.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- MEHENDI -->
+
+<section class="gallery-section" id="mehendi">
+    <h2 class="section-title">Mehendi Art Gallery</h2>
+    <p class="subtitle">Little patterns, beautiful memories 🌿</p>
+
+    <div class="design-grid">
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=700" alt="Bridal mehendi" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Bridal Mehendi</h3>
+                <p>Detailed designs for special occasions.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700" alt="Arabic mehendi" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Arabic Mehendi</h3>
+                <p>Beautiful flowing floral patterns.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=700" alt="Mandala mehendi" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Mandala Mehendi</h3>
+                <p>Beautiful circular symmetry.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=700" alt="Floral mehendi" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Floral Mehendi</h3>
+                <p>Nature-inspired patterns.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1600688663444-fd11aaf1dc3f?w=700" alt="Henna inspiration" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Minimal Mehendi</h3>
+                <p>Simple, delicate and elegant.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ORNAMENTS -->
+
+<section class="gallery-section" id="ornaments">
+    <h2 class="section-title">Ornaments & Jewellery</h2>
+    <p class="subtitle">Every ornament adds a little magic 💛</p>
+
+    <div class="design-grid">
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700" alt="Temple jewellery" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Temple Jewellery</h3>
+                <p>Traditional South Indian elegance.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=700" alt="Necklace" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Necklaces</h3>
+                <p>From delicate chains to bridal sets.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700" alt="Bangles" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Bangles</h3>
+                <p>Traditional charm for every occasion.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700" alt="Jhumkas" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Jhumkas</h3>
+                <p>Classic earrings with a royal touch.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700" alt="Indian jewellery" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Bridal Ornaments</h3>
+                <p>Complete your traditional bridal look.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BLOUSE DESIGNS -->
+
+<section class="gallery-section" id="blouse">
+    <h2 class="section-title">Designer Blouse Collection</h2>
+    <p class="subtitle">Perfect details make the perfect outfit 💕</p>
+
+    <div class="design-grid">
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700" alt="Traditional blouse inspiration" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Maggam Work</h3>
+                <p>Rich embroidery and traditional designs.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e0?w=700" alt="Designer blouse inspiration" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Bridal Blouses</h3>
+                <p>Elegant designs for special occasions.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=700" alt="Neckline inspiration" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Designer Necklines</h3>
+                <p>Unique back and front neck patterns.</p>
+            </div>
+        </div>
+
+        <div class="design-item">
+            <img src="https://images.unsplash.com/photo-1610189012906-4c3b3f7b8c31?w=700" alt="Sleeve designs" onclick="showImage(this)">
+            <div class="design-info">
+                <h3>Sleeve Designs</h3>
+                <p>Trendy and traditional sleeve patterns.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- IMAGE POPUP -->
+
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+    <span>&times;</span>
+    <img id="largeImage" src="" alt="Enlarged design">
+</div>
+
+<!-- CONTACT -->
+
+<section class="booking" id="booking">
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="subtitle">
+        Have a special occasion? We would love to hear from you!
+    </p>
+
+    <form id="bookingForm">
+
+        <input type="text" id="name"
+        placeholder="Your Name" required>
+
+        <input type="email" id="email"
+        placeholder="Your Email" required>
+
+        <input type="tel" id="phone"
+        placeholder="Your Phone Number" required>
+
+        <select id="service" required>
+            <option value="">Select a Service</option>
+            <option>Saree Draping</option>
+            <option>Mehendi Art</option>
+            <option>Ornaments</option>
+            <option>Blouse Designs</option>
+            <option>Multiple Services</option>
+        </select>
+
+        <textarea id="message"
+        placeholder="Tell us what you are looking for..."></textarea>
+
+        <button type="submit" class="btn">
+            Send Enquiry
+        </button>
+
+    </form>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>❀ ROOPREKHA ❀</h2>
+    <p><i>Glow the insecurities</i></p>
+    <p>The beauty of tradition, the elegance of you.</p>
+    <p>© 2026 ROOPREKHA. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// IMAGE ENLARGEMENT
+
+function showImage(image) {
+    document.getElementById("largeImage").src = image.src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+// CONTACT FORM
+
+document.getElementById("bookingForm").addEventListener("submit",
+function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const service = document.getElementById("service").value;
+    const message = document.getElementById("message").value;
+
+    const subject = encodeURIComponent("ROOPREKHA Enquiry");
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nPhone: " + phone +
+        "\nService: " + service +
+        "\nMessage: " + message
+    );
+
+    alert("Opening your email application to send the enquiry.");
+
+    window.location.href =
+    "mailto:YOUR_EMAIL@example.com?subject=" +
+    subject + "&body=" + body;
+
+});
+
+</script>
+
+</body>
+</html>
