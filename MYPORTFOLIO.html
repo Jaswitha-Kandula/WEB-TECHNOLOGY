@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaswitha Kandula | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080817;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#a78bfa 1px, transparent 1px);
+    background-size: 65px 65px, 110px 110px;
+    opacity: .45;
+    z-index: -1;
+    animation: stars 30s linear infinite;
+}
+
+@keyframes stars {
+    from {background-position: 0 0, 0 0;}
+    to {background-position: 500px 300px, -300px 400px;}
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,8,23,.85);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+}
+
+.logo {
+    color: #d8b4fe;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: #e879f9;
+}
+
+section {
+    min-height: 100vh;
+    padding: 110px 10% 70px;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.tag {
+    border: 1px solid #c084fc;
+    color: #e9d5ff;
+    border-radius: 30px;
+    padding: 8px 20px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 8vw, 90px);
+    color: #f5eaff;
+    text-shadow: 0 0 30px #c084fc;
+}
+
+.hero h2 {
+    color: #d8b4fe;
+    margin: 20px 0;
+    font-size: 22px;
+}
+
+.hero p {
+    color: #c4b5fd;
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    margin: 25px 10px;
+    background: #9333ea;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #c026d3;
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #c084fc;
+}
+
+h2.title {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 45px;
+    margin-bottom: 45px;
+    color: #e9d5ff;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.profile {
+    width: 260px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 50% 50% 45% 45%;
+    border: 4px solid #c084fc;
+    box-shadow: 0 0 35px #9333ea;
+}
+
+.about-text {
+    max-width: 550px;
+    line-height: 2;
+    color: #ddd6fe;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 30px;
+    background: rgba(139,92,246,.10);
+    border: 1px solid rgba(192,132,252,.4);
+    border-radius: 18px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px #9333ea;
+    background: rgba(147,51,234,.2);
+}
+
+.card h3 {
+    color: #e9d5ff;
+    margin-bottom: 15px;
+}
+
+.card p, .card li {
+    color: #c4b5fd;
+    line-height: 1.8;
+}
+
+.card ul {
+    padding-left: 20px;
+}
+
+.skill {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 9px;
+    border: 1px solid #a855f7;
+    border-radius: 25px;
+    color: #e9d5ff;
+    transition: .3s;
+}
+
+.skill:hover {
+    background: #9333ea;
+    transform: scale(1.1);
+}
+
+.contact {
+    text-align: center;
+    line-height: 2.5;
+}
+
+.contact a {
+    color: #d8b4fe;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #c4b5fd;
+    border-top: 1px solid #6b21a8;
+}
+
+/* Butterfly animation */
+
+.butterfly {
+    position: fixed;
+    font-size: 25px;
+    pointer-events: none;
+    z-index: 99;
+    animation: fly 12s linear infinite;
+}
+
+.b1 {top: 25%; animation-delay: 0s;}
+.b2 {top: 60%; animation-delay: 4s;}
+.b3 {top: 80%; animation-delay: 8s;}
+
+@keyframes fly {
+    0% {left: -50px; transform: translateY(0) rotate(0deg);}
+    25% {transform: translateY(-70px) rotate(20deg);}
+    50% {transform: translateY(50px) rotate(-20deg);}
+    75% {transform: translateY(-60px) rotate(20deg);}
+    100% {left: 110%; transform: translateY(0) rotate(0deg);}
+}
+
+@media(max-width:700px) {
+    header {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 10px;
+    }
+
+    section {
+        padding: 140px 6% 60px;
+    }
+
+    h2.title {
+        font-size: 35px;
+    }
+
+    .profile {
+        width: 210px;
+        height: 270px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JASWITHA.</div>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#education">EDUCATION</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#experience">EXPERIENCE</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<div class="butterfly b1">🦋</div>
+<div class="butterfly b2">🦋</div>
+<div class="butterfly b3">🦋</div>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="tag">PERSONAL PORTFOLIO</div>
+
+    <h1>Jaswitha Kandula</h1>
+
+    <h2>Aspiring Software Engineer | Quantum Enthusiast</h2>
+
+    <p>
+        Hi, Namaste! I am Jaswitha Kandula, an aspiring
+        software engineer and quantum technology enthusiast
+        currently pursuing B.Tech in Computer Science at
+        RGUKT IIIT Nuzvid, India.
+        I am also an AWS learner, passionate about technology,
+        innovation and continuous learning.
+    </p>
+
+    <a class="btn" href="#about">Explore My Universe</a>
+    <a class="btn" href="#contact">Contact Me</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="title">About Me</h2>
+
+    <div class="about-container">
+        <img src="profile.jpg" class="profile"
+             alt="Jaswitha Kandula">
+
+        <div class="about-text">
+            <h3>Namaste! I'm Jaswitha 👋</h3>
+            <p>
+                I am a passionate Computer Science student
+                interested in software engineering, quantum
+                computing and emerging technologies.
+            </p>
+            <p>
+                Along with technology, I love Carnatic music,
+                particularly vocal and violin.
+                I believe in learning, creating and exploring
+                new possibilities.
+            </p>
+            <p><b>Location:</b> Nuzvid, India</p>
+            <p><b>Current Education:</b> B.Tech CSE, 2nd Year</p>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2 class="title">Education</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>B.Tech Computer Science</h3>
+            <p>RGUKT IIIT Nuzvid</p>
+            <p>Currently pursuing 2nd Year</p>
+        </div>
+
+        <div class="card">
+            <h3>Minor in Quantum Technology</h3>
+            <p>Quantum computing and emerging technologies.</p>
+        </div>
+
+        <div class="card">
+            <h3>Minor in Carnatic Music</h3>
+            <p>Vocal and Violin</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="title">My Projects</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🚀 Smart Army Safety Device</h3>
+            <p>
+                A technology-based project focused on
+                improving army personnel safety.
+            </p>
+            <p><b>Achievement: National 2nd Prize</b></p>
+        </div>
+
+        <div class="card">
+            <h3>🌱 IoT Based Agriculture Farming</h3>
+            <p>
+                An IoT-based project exploring smart
+                agriculture and technology-driven farming.
+            </p>
+            <p><b>Achievement: Scientia 1st Prize</b></p>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <h2 class="title">Experience</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Qiskit Plus</h3>
+            <p><b>Official Content Writer</b></p>
+            <p>
+                Contributing content related to quantum
+                technology and the Qiskit ecosystem.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Technical Learning</h3>
+            <p><b>AWS Learner</b></p>
+            <p>
+                Exploring cloud computing, programming
+                and emerging technologies.
+            </p>
+        </div>
+
+        <!-- **ADD YOUR INTERNSHIPS AND WORK EXPERIENCE HERE** -->
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+    <h2 class="title">Achievements</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🏆 STEM Robotics 2023</h3>
+            <p>National 2nd Prize</p>
+        </div>
+
+        <div class="card">
+            <h3>🥈 Smart Army Safety Device</h3>
+            <p>National 2nd Prize</p>
+        </div>
+
+        <div class="card">
+            <h3>🥇 Scientia</h3>
+            <p>IoT Based Agriculture Farming – 1st Prize</p>
+        </div>
+
+        <div class="card">
+            <h3>✍️ Qiskit Plus</h3>
+            <p>Official Content Writer</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="title">Technical Skills</h2>
+
+    <div style="text-align:center">
+        <span class="skill">C</span>
+        <span class="skill">Java</span>
+        <span class="skill">Python</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">DBMS</span>
+        <span class="skill">Data Structures</span>
+        <span class="skill">AWS Learning</span>
+        <span class="skill">Quantum Computing</span>
+        <span class="skill">Qiskit</span>
+        <span class="skill">Git & GitHub</span>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="title">Let's Connect</h2>
+
+    <div class="contact">
+        <p>Have an idea or opportunity? Let's connect!</p>
+
+        <p>
+            📧 Email:
+            <a href="mailto:jaswithakandula345@gmail.com">
+                jaswithakandula345@gmail.com
+            </a>
+        </p>
+
+        <p>
+            💼 LinkedIn:
+            <a href="https://www.linkedin.com/in/jaswitha-kandula-953374432/"
+               target="_blank">
+                Visit My LinkedIn
+            </a>
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>Made with 💜 by Jaswitha Kandula</p>
+    <p>© 2026 | Exploring My Universe 🦋</p>
+</footer>
+
+<script>
+// Smooth reveal animation while scrolling
+
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+}, {threshold: 0.15});
+
+cards.forEach(card => {
+    card.style.opacity = 0;
+    card.style.transform = "translateY(30px)";
+    card.style.transition = "all 0.7s ease";
+    observer.observe(card);
+});
+
+// Extra butterfly follows mouse on desktop
+
+const butterfly = document.createElement('div');
+butterfly.innerHTML = '🦋';
+butterfly.style.position = 'fixed';
+butterfly.style.fontSize = '24px';
+butterfly.style.pointerEvents = 'none';
+butterfly.style.zIndex = '200';
+butterfly.style.transition = 'left .4s, top .4s';
+document.body.appendChild(butterfly);
+
+document.addEventListener('mousemove', (e) => {
+    butterfly.style.left = (e.clientX + 12) + 'px';
+    butterfly.style.top = (e.clientY + 12) + 'px';
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaswitha Kandula | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080817;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#a78bfa 1px, transparent 1px);
+    background-size: 65px 65px, 110px 110px;
+    opacity: .45;
+    z-index: -1;
+    animation: stars 30s linear infinite;
+}
+
+@keyframes stars {
+    from {background-position: 0 0, 0 0;}
+    to {background-position: 500px 300px, -300px 400px;}
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,8,23,.85);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+}
+
+.logo {
+    color: #d8b4fe;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: #e879f9;
+}
+
+section {
+    min-height: 100vh;
+    padding: 110px 10% 70px;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.tag {
+    border: 1px solid #c084fc;
+    color: #e9d5ff;
+    border-radius: 30px;
+    padding: 8px 20px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 8vw, 90px);
+    color: #f5eaff;
+    text-shadow: 0 0 30px #c084fc;
+}
+
+.hero h2 {
+    color: #d8b4fe;
+    margin: 20px 0;
+    font-size: 22px;
+}
+
+.hero p {
+    color: #c4b5fd;
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    margin: 25px 10px;
+    background: #9333ea;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #c026d3;
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #c084fc;
+}
+
+h2.title {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 45px;
+    margin-bottom: 45px;
+    color: #e9d5ff;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.profile {
+    width: 260px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 50% 50% 45% 45%;
+    border: 4px solid #c084fc;
+    box-shadow: 0 0 35px #9333ea;
+}
+
+.about-text {
+    max-width: 550px;
+    line-height: 2;
+    color: #ddd6fe;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 30px;
+    background: rgba(139,92,246,.10);
+    border: 1px solid rgba(192,132,252,.4);
+    border-radius: 18px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px #9333ea;
+    background: rgba(147,51,234,.2);
+}
+
+.card h3 {
+    color: #e9d5ff;
+    margin-bottom: 15px;
+}
+
+.card p, .card li {
+    color: #c4b5fd;
+    line-height: 1.8;
+}
+
+.card ul {
+    padding-left: 20px;
+}
+
+.skill {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 9px;
+    border: 1px solid #a855f7;
+    border-radius: 25px;
+    color: #e9d5ff;
+    transition: .3s;
+}
+
+.skill:hover {
+    background: #9333ea;
+    transform: scale(1.1);
+}
+
+.contact {
+    text-align: center;
+    line-height: 2.5;
+}
+
+.contact a {
+    color: #d8b4fe;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #c4b5fd;
+    border-top: 1px solid #6b21a8;
+}
+
+/* Butterfly animation */
+
+.butterfly {
+    position: fixed;
+    font-size: 25px;
+    pointer-events: none;
+    z-index: 99;
+    animation: fly 12s linear infinite;
+}
+
+.b1 {top: 25%; animation-delay: 0s;}
+.b2 {top: 60%; animation-delay: 4s;}
+.b3 {top: 80%; animation-delay: 8s;}
+
+@keyframes fly {
+    0% {left: -50px; transform: translateY(0) rotate(0deg);}
+    25% {transform: translateY(-70px) rotate(20deg);}
+    50% {transform: translateY(50px) rotate(-20deg);}
+    75% {transform: translateY(-60px) rotate(20deg);}
+    100% {left: 110%; transform: translateY(0) rotate(0deg);}
+}
+
+@media(max-width:700px) {
+    header {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 10px;
+    }
+
+    section {
+        padding: 140px 6% 60px;
+    }
+
+    h2.title {
+        font-size: 35px;
+    }
+
+    .profile {
+        width: 210px;
+        height: 270px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JASWITHA.</div>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#education">EDUCATION</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#experience">EXPERIENCE</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<div class="butterfly b1">🦋</div>
+<div class="butterfly b2">🦋</div>
+<div class="butterfly b3">🦋</div>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="tag">PERSONAL PORTFOLIO</div>
+
+    <h1>Jaswitha Kandula</h1>
+
+    <h2>Aspiring Software Engineer | Quantum Enthusiast</h2>
+
+    <p>
+        Hi, Namaste! I am Jaswitha Kandula, an aspiring
+        software engineer and quantum technology enthusiast
+        currently pursuing B.Tech in Computer Science at
+        RGUKT IIIT Nuzvid, India.
+        I am also an AWS learner, passionate about technology,
+        innovation and continuous learning.
+    </p>
+
+    <a class="btn" href="#about">Explore My Universe</a>
+    <a class="btn" href="#contact">Contact Me</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="title">About Me</h2>
+
+    <div class="about-container">
+        <img src="profile.jpg" class="profile"
+             alt="Jaswitha Kandula">
+
+        <div class="about-text">
+            <h3>Namaste! I'm Jaswitha 👋</h3>
+            <p>
+                I am a passionate Computer Science student
+                interested in software engineering, quantum
+                computing and emerging technologies.
+            </p>
+            <p>
+                Along with technology, I love Carnatic music,
+                particularly vocal and violin.
+                I believe in learning, creating and exploring
+                new possibilities.
+            </p>
+            <p><b>Location:</b> Nuzvid, India</p>
+            <p><b>Current Education:</b> B.Tech CSE, 2nd Year</p>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2 class="title">Education</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>B.Tech Computer Science</h3>
+            <p>RGUKT IIIT Nuzvid</p>
+            <p>Currently pursuing 2nd Year</p>
+        </div>
+
+        <div class="card">
+            <h3>Minor in Quantum Technology</h3>
+            <p>Quantum computing and emerging technologies.</p>
+        </div>
+
+        <div class="card">
+            <h3>Minor in Carnatic Music</h3>
+            <p>Vocal and Violin</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="title">My Projects</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🚀 Smart Army Safety Device</h3>
+            <p>
+                A technology-based project focused on
+                improving army personnel safety.
+            </p>
+            <p><b>Achievement: National 2nd Prize</b></p>
+        </div>
+
+        <div class="card">
+            <h3>🌱 IoT Based Agriculture Farming</h3>
+            <p>
+                An IoT-based project exploring smart
+                agriculture and technology-driven farming.
+            </p>
+            <p><b>Achievement: Scientia 1st Prize</b></p>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <h2 class="title">Experience</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Qiskit Plus</h3>
+            <p><b>Official Content Writer</b></p>
+            <p>
+                Contributing content related to quantum
+                technology and the Qiskit ecosystem.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Technical Learning</h3>
+            <p><b>AWS Learner</b></p>
+            <p>
+                Exploring cloud computing, programming
+                and emerging technologies.
+            </p>
+        </div>
+
+        <!-- **ADD YOUR INTERNSHIPS AND WORK EXPERIENCE HERE** -->
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+    <h2 class="title">Achievements</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🏆 STEM Robotics 2023</h3>
+            <p>National 2nd Prize</p>
+        </div>
+
+        <div class="card">
+            <h3>🥈 Smart Army Safety Device</h3>
+            <p>National 2nd Prize</p>
+        </div>
+
+        <div class="card">
+            <h3>🥇 Scientia</h3>
+            <p>IoT Based Agriculture Farming – 1st Prize</p>
+        </div>
+
+        <div class="card">
+            <h3>✍️ Qiskit Plus</h3>
+            <p>Official Content Writer</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="title">Technical Skills</h2>
+
+    <div style="text-align:center">
+        <span class="skill">C</span>
+        <span class="skill">Java</span>
+        <span class="skill">Python</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">DBMS</span>
+        <span class="skill">Data Structures</span>
+        <span class="skill">AWS Learning</span>
+        <span class="skill">Quantum Computing</span>
+        <span class="skill">Qiskit</span>
+        <span class="skill">Git & GitHub</span>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="title">Let's Connect</h2>
+
+    <div class="contact">
+        <p>Have an idea or opportunity? Let's connect!</p>
+
+        <p>
+            📧 Email:
+            <a href="mailto:jaswithakandula345@gmail.com">
+                jaswithakandula345@gmail.com
+            </a>
+        </p>
+
+        <p>
+            💼 LinkedIn:
+            <a href="https://www.linkedin.com/in/jaswitha-kandula-953374432/"
+               target="_blank">
+                Visit My LinkedIn
+            </a>
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>Made with 💜 by Jaswitha Kandula</p>
+    <p>© 2026 | Exploring My Universe 🦋</p>
+</footer>
+
+<script>
+// Smooth reveal animation while scrolling
+
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+}, {threshold: 0.15});
+
+cards.forEach(card => {
+    card.style.opacity = 0;
+    card.style.transform = "translateY(30px)";
+    card.style.transition = "all 0.7s ease";
+    observer.observe(card);
+});
+
+// Extra butterfly follows mouse on desktop
+
+const butterfly = document.createElement('div');
+butterfly.innerHTML = '🦋';
+butterfly.style.position = 'fixed';
+butterfly.style.fontSize = '24px';
+butterfly.style.pointerEvents = 'none';
+butterfly.style.zIndex = '200';
+butterfly.style.transition = 'left .4s, top .4s';
+document.body.appendChild(butterfly);
+
+document.addEventListener('mousemove', (e) => {
+    butterfly.style.left = (e.clientX + 12) + 'px';
+    butterfly.style.top = (e.clientY + 12) + 'px';
+});
+</script>
+
+</body>
+</html>
